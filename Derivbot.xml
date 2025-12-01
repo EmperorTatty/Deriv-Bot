@@ -1,0 +1,248 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable id="QY=*3W:IirW]Cfm]YaSZ">Contract Detail Profit</variable>
+    <variable id="W4$:ZQCmEz#8+=4ysv5Y">Stop Loss</variable>
+    <variable id="*~^il,R2A~%s$tI!hmw1">Next Trade Condition</variable>
+    <variable id="mXtFswo{p,|%W1:V-$+r">Profit Target</variable>
+    <variable id="2%L3Rjj4.RqsTSPla6hf">Loss Count</variable>
+    <variable id="j}8O`Vs+RJljIwPu-_:_">Initial Amount</variable>
+    <variable id="%L?;380E6Lr^3b.%}t5Q">Win Amount</variable>
+    <variable id="total_profit">Total Profit</variable>
+  </variables>
+  <block type="trade_definition" id="+A-C!ug;Xbt#J_p1}_1z" deletable="false" x="0" y="110">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="[0F_uEQz?j?/FppUv35]" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">1HZ100V</field>
+        <next>
+          <block type="trade_definition_tradetype" id="pB=W3?@JcJNfM}9E9C;i" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">overunder</field>
+            <next>
+              <block type="trade_definition_contracttype" id="[4`?d.;$a|8)86T1$0r?" deletable="false" movable="false">
+                <field name="TYPE_LIST">both</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id="sVFuSRgLh3w.XSV5E^{b" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="-JDle+0e`tTYRuv?.[Pw" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="f+#G5[4$e`=|8D|uE5U2" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">TRUE</field>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="text_print" id="_m7IpZoaRTG^.n#8`gNV">
+        <value name="TEXT">
+          <shadow type="text" id="=HOne:i8eD2:}%PV_e;*">
+            <field name="TEXT">UNDER 5 OVER 2 AUTOMATED BOT...GOOD LUCK 🤞 </field>
+          </shadow>
+        </value>
+        <next>
+          <block type="variables_set" id="set_initial_amount">
+            <field name="VAR" id="j}8O`Vs+RJljIwPu-_:_">Initial Amount</field>
+            <value name="VALUE">
+              <block type="math_number" id="H9xG4Wf$(kI^K,X1551(">
+                <field name="NUM">5</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="set_profit_target">
+                <field name="VAR" id="mXtFswo{p,|%W1:V-$+r">Profit Target</field>
+                <value name="VALUE">
+                  <block type="math_number" id="U4b~BF8,s|L5K1:enuS1">
+                    <field name="NUM">50</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="set_loss_count">
+                    <field name="VAR" id="2%L3Rjj4.RqsTSPla6hf">Loss Count</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="num0">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="set_total_profit">
+                        <field name="VAR" id="total_profit">Total Profit</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="num0_profit">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                        <next>
+        
+                          <block type="controls_if" id="before_purchase">
+                            <value name="IF0">
+                              <block type="logic_compare" id="check_loss_count">
+                                <field name="OP">LT</field>
+                                <value name="A">
+                                  <block type="variables_get" id="get_loss_count">
+                                    <field name="VAR" id="2%L3Rjj4.RqsTSPla6hf">Loss Count</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_number" id="num_5">
+                                    <field name="NUM">5</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="variables_set" id="set_next_trade">
+                                <field name="VAR" id="*~^il,R2A~%s$tI!hmw1">Next Trade Condition</field>
+                                <value name="VALUE">
+                                  <block type="text" id="text_recover">
+                                    <field name="TEXT">recover</field>
+                                  </block>
+                                </value>
+                                <next>
+                                
+                                  <block type="controls_if" id="after_purchase">
+                                    <value name="IF0">
+                                      <block type="logic_compare" id="check_win">
+                                        <field name="OP">GT</field>
+                                        <value name="A">
+                                          <block type="variables_get" id="get_profit">
+                                            <field name="VAR" id="QY=*3W:IirW]Cfm]YaSZ">Contract Detail Profit</field>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="math_number" id="zero">0</block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <statement name="DO0">
+        
+                                      <block type="variables_set" id="reset_loss">
+                                        <field name="VAR" id="2%L3Rjj4.RqsTSPla6hf">Loss Count</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="zero_loss">
+                                            <field name="NUM">0</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set" id="update_total_profit">
+                                            <field name="VAR" id="total_profit">Total Profit</field>
+                                            <value name="VALUE">
+                                              <block type="math_arithmetic" id="add_total_profit">
+                                                <field name="OP">ADD</field>
+                                                <value name="A">
+                                                  <block type="variables_get" id="get_total_profit">
+                                                    <field name="VAR" id="total_profit">Total Profit</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <block type="variables_get" id="get_win_amount">
+                                                    <field name="VAR" id="%L?;380E6Lr^3b.%}t5Q">Win Amount</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <next>
+                        
+                                              <block type="controls_if" id="profit_target_check">
+                                                <value name="IF0">
+                                                  <block type="logic_compare" id="check_profit_target">
+                                                    <field name="OP">GTE</field>
+                                                    <value name="A">
+                                                      <block type="variables_get" id="get_total_profit2">
+                                                        <field name="VAR" id="total_profit">Total Profit</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <block type="variables_get" id="get_profit_target2">
+                                                        <field name="VAR" id="mXtFswo{p,|%W1:V-$+r">Profit Target</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO0">
+                                                  <block type="text_print" id="stop_for_profit">
+                                                    <value name="TEXT">
+                                                      <shadow type="text" id="profit_msg">
+                                                        <field name="TEXT">Profit Target Reached! Stopping trades...</field>
+                                                      </shadow>
+                                                    </value>
+                                                  </block>
+                                                </statement>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </statement>
+                                    <else>
+                                      <block type="variables_set" id="increment_loss">
+                                        <field name="VAR" id="2%L3Rjj4.RqsTSPla6hf">Loss Count</field>
+                                        <value name="VALUE">
+                                          <block type="math_arithmetic" id="inc_loss">
+                                            <field name="OP">ADD</field>
+                                            <value name="A">
+                                              <block type="variables_get" id="get_loss_count3">
+                                                <field name="VAR" id="2%L3Rjj4.RqsTSPla6hf">Loss Count</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="math_number" id="one">1</block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="controls_if" id="stop_loss_check">
+                                            <value name="IF0">
+                                              <block type="logic_compare" id="check_stop_loss">
+                                                <field name="OP">GTE</field>
+                                                <value name="A">
+                                                  <block type="variables_get" id="get_loss_count4">
+                                                    <field name="VAR" id="2%L3Rjj4.RqsTSPla6hf">Loss Count</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <block type="math_number" id="max_loss">4</block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <statement name="DO0">
+                                              <block type="text_print" id="stop_for_loss">
+                                                <value name="TEXT">
+                                                  <shadow type="text" id="loss_msg">
+                                                    <field name="TEXT">Stop Loss Reached! Stopping trades...</field>
+                                                  </shadow>
+                                                </value>
+                                              </block>
+                                            </statement>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </else>
+                                  </block>
+                                </next>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>
